@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -20,9 +23,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: corepack enable
-      - run: yarn install --immutable
-      - run: yarn build
+          package-manager-cache: false
+      - run: corepack yarn install --immutable
+      - run: corepack yarn build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
