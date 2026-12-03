@@ -519,19 +519,19 @@ export function BibSearch({
         </p>
       </div>
 
-      {/* Publications grouped by year */}
+      {/* Publications with a year label on every entry */}
       {filtered.length === 0 ? (
         <p style={{ color: 'var(--global-text-color-light)' }}>
           {labels.noResults ?? 'No publications match your search.'}
         </p>
       ) : (
-        years.map((year) => (
-          <div key={year}>
-            <h2 className="year">{year > 0 ? year : (labels.undated ?? 'Undated')}</h2>
-            <ol className="bibliography">
-              {byYear.get(year)!.map((entry) => (
+        filtered.map((entry) => {
+          const year = getYear(entry);
+          return (
+            <div key={entry.key}>
+              <h2 className="year">{year > 0 ? year : (labels.undated ?? 'Undated')}</h2>
+              <ol className="bibliography">
                 <PublicationEntry
-                  key={entry.key}
                   entry={entry}
                   maxAuthorLimit={maxAuthorLimit}
                   showThumbnails={showThumbnails}
@@ -545,10 +545,10 @@ export function BibSearch({
                   scholarUserId={scholarUserId}
                   badges={badges}
                 />
-              ))}
-            </ol>
-          </div>
-        ))
+              </ol>
+            </div>
+          );
+        })
       )}
     </div>
   );
