@@ -6,39 +6,38 @@
   <meta name="description" content="Academic homepage of Yaoyuan Guo at Southern University of Science and Technology.">
   <title>Yaoyuan Guo</title>
   <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/site.css?v=editorial">
+  <link rel="stylesheet" href="./assets/site.css?v=as-folio-light">
   <script defer src="./assets/publications.js"></script>
 </head>
 <body>
-  <div class="page">
-    <header id="about" class="profile">
-      <div class="masthead">
-        <p class="discipline">Data Science</p>
-        <nav aria-label="On this page">
-          <a href="#about-me">About Me</a>
-          <a href="#publications">Publications</a>
-        </nav>
-      </div>
-      <div class="profile-copy">
-        <h1>Yaoyuan Guo</h1>
-        <p class="affiliation">Southern University of Science and Technology</p>
-      </div>
-      <div class="portrait-frame">
-        <img class="portrait" src="./assets/portrait.jpg" width="935" height="1031" alt="Yaoyuan Guo by the waterfront" fetchpriority="high">
-      </div>
+  <a class="skip-link" href="#about">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="#about">Yaoyuan Guo</a>
+      <nav aria-label="On this page">
+        <a href="#about-me">About Me</a>
+        <a href="#publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+  <main id="about" class="container page">
+    <header class="profile-header">
+      <h1>Yaoyuan Guo</h1>
+      <p class="affiliation"><strong>Data Science</strong> <span aria-hidden="true">·</span> Southern University of Science and Technology</p>
     </header>
-    <main>
-      <section id="about-me" aria-labelledby="about-me-title">
+    <section id="about-me" class="profile" aria-labelledby="about-me-title">
+      <div class="profile-copy">
         <h2 id="about-me-title">About Me</h2>
         <p class="bio">My academic background is in data science at Southern University of Science and Technology (SUSTech).</p>
-      </section>
-      <section id="publications" aria-labelledby="publications-title">
-        <h2 id="publications-title">Publications</h2>
-        <div id="publication-content">
-          <p class="publication-empty">Publication details will be added here.</p>
-        </div>
-      </section>
-    </main>
-  </div>
+      </div>
+      <img class="portrait" src="./assets/portrait.jpg" width="935" height="1031" alt="Yaoyuan Guo by the waterfront" fetchpriority="high">
+    </section>
+    <section id="publications" class="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <div id="publication-content">
+        <p class="publication-empty">Publication details will be added here.</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

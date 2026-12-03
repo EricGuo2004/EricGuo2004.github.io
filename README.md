@@ -18,4 +18,4 @@ Add one object per paper to the array in `assets/publications.js`.
 Entries appear newest first and preserve the order of entries within each year.
 The list highlights the author name `Yaoyuan Guo`.
 
-The locally hosted Instrument Serif and DM Sans fonts are distributed under their respective licenses in `assets/`.
+The light layout adapts Dadang NH’s [as-folio](https://github.com/dadangnh/as-folio). See `AS-FOLIO-LICENSE.txt` for the template license and `assets/OFL-Roboto.txt` for the locally hosted typeface license.
