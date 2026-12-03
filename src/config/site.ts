@@ -353,6 +353,7 @@ export const site = {
       supp: 'Supp',
       searchPlaceholder: 'Search publications\u2026',
       noResults: 'No publications match your search.',
+      heading: 'Publications / Preprints',
       undated: 'Other work',
       empty: 'Publication details will be added here.',
     },

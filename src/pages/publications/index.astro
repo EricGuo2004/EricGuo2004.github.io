@@ -33,7 +33,10 @@ const scholarUserId = site.socials.scholar_userid ?? "";
 const badges = site.publications.badges;
 ---
 
-<Page title="Publications" description={`Publications by ${site.author.name}`}>
+<Page
+  title={labels.heading}
+  description={`Publications and preprints by ${site.author.name}`}
+>
   <!-- Highwire Press citation meta tags — required for Google Scholar indexing -->
   <Fragment slot="head">
     {
@@ -80,7 +83,7 @@ const badges = site.publications.badges;
   </Fragment>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">publications</h1>
+      <h1 class="post-title">{labels.heading}</h1>
     </header>
 
     <article>
