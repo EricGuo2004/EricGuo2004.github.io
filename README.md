@@ -17,3 +17,5 @@ Add one object per paper to the array in `assets/publications.js`.
 
 Entries appear newest first and preserve the order of entries within each year.
 The list highlights the author name `Yaoyuan Guo`.
+
+The design adapts Galaxy-Dawn’s [Glass academic theme](https://github.com/Galaxy-Dawn/academic-homepage-templates/tree/main/themes/glass). Its MIT license is in `GLASS-LICENSE.txt`. The locally hosted Outfit font is distributed under `assets/OFL-Outfit.txt`.
