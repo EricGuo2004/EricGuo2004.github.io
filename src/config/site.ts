@@ -333,7 +333,7 @@ export const site = {
      * Max number of authors shown before "and N more..." link.
      * Set to undefined to always show all authors.
      */
-    maxAuthorLimit: 3 as number | undefined,
+    maxAuthorLimit: undefined as number | undefined,
     /** Enable thumbnail images for publications (if `preview` set in BibTeX). */
     thumbnails: true,
     /**
@@ -354,7 +354,7 @@ export const site = {
       searchPlaceholder: 'Search publications\u2026',
       noResults: 'No publications match your search.',
       heading: 'Publications / Preprints',
-      undated: 'Other work',
+      undated: 'Under review',
       empty: 'Publication details will be added here.',
     },
   },
