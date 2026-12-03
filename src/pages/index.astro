@@ -22,7 +22,10 @@ const allAnnouncements = site.announcements.enabled
       .filter((e) => !e.data.hidden)
       .sort((a, b) => {
         if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-        return b.data.date.getTime() - a.data.date.getTime();
+        return (
+          b.data.date.getTime() - a.data.date.getTime() ||
+          a.id.localeCompare(b.id)
+        );
       })
       .slice(0, site.announcements.limit)
   : [];
@@ -41,6 +44,12 @@ const formatDate = (d: Date) =>
     month: "short",
     day: "numeric",
   });
+
+const newsDate = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
 
 // Selected publications
 const selectedPapers = site.selectedPapers.enabled
@@ -118,7 +127,13 @@ const renderedAnnouncements = await Promise.all(
                       ({ item, rendered: { Content } }) => (
                         <tr style="border-bottom: 1px solid var(--global-divider-color);">
                           <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
-                            {formatDate(item.data.date)}
+                            <time
+                              datetime={item.data.date
+                                .toISOString()
+                                .slice(0, 7)}
+                            >
+                              {newsDate.format(item.data.date)}
+                            </time>
                           </td>
                           <td style="padding: 0.5rem 0; font-size: 0.9rem; color: var(--global-text-color);">
                             <Content />
@@ -219,12 +234,14 @@ const renderedAnnouncements = await Promise.all(
                         </strong>
                       )}
                       <br />
-                      <span style="color: var(--global-text-color-light);">
-                        {authors}
-                      </span>
+                      {authors && (
+                        <span style="color: var(--global-text-color-light);">
+                          {authors}
+                        </span>
+                      )}
                       {(venue || year) && (
                         <>
-                          {" · "}
+                          {authors && " · "}
                           <em style="color: var(--global-text-color-light);">
                             {venue}
                             {venue && year ? ", " : ""}

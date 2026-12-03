@@ -21,6 +21,7 @@ interface Labels {
   supp?: string;
   searchPlaceholder?: string;
   noResults?: string;
+  undated?: string;
 }
 
 interface BadgeConfig {
@@ -526,7 +527,7 @@ export function BibSearch({
       ) : (
         years.map((year) => (
           <div key={year}>
-            <h2 className="year">{year}</h2>
+            <h2 className="year">{year > 0 ? year : (labels.undated ?? 'Undated')}</h2>
             <ol className="bibliography">
               {byYear.get(year)!.map((entry) => (
                 <PublicationEntry
