@@ -113,6 +113,7 @@ export const site = {
      */
     items: [
       { label: 'about', href: '/' },
+      { label: 'news', href: '/#news' },
       { label: 'publications', href: '/publications/' },
     ] as NavItem[],
   },
@@ -186,7 +187,9 @@ export const site = {
   // ─── About page sections ──────────────────────────────────────────────────
 
   announcements: {
-    enabled: false,
+    enabled: true,
+    /** Message shown before the first news item is added. */
+    emptyMessage: 'No news yet.',
     /** Enable vertical scroll if more than 3 items. */
     scrollable: true,
     /** Max news items to show (undefined = show all). */
