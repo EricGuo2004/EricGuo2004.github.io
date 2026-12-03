@@ -1,21 +1,12 @@
 # Yaoyuan Guo · Academic homepage
 
-The site publishes from the root of `main` on GitHub Pages. Open `index.html`
-in a browser for a local preview.
+This site uses Dadang NH’s [as-folio](https://github.com/dadangnh/as-folio) Astro template.
+GitHub Pages builds and publishes updates committed to `main`.
 
-## Add a publication
+- Edit `src/data/about.mdx` to update About Me.
+- Add BibTeX entries to `src/data/papers.bib` to update Publications. Set `selected = {true}` on papers to feature on the homepage.
+- Edit `src/config/site.ts` to update the name, affiliation, or navigation.
+- Replace `public/assets/img/prof_pic.jpg` to update the photo.
 
-Add one object per paper to the array in `assets/publications.js`.
-
-| Field | Value |
-| --- | --- |
-| `title` | Paper title |
-| `authors` | Array of author names in paper order |
-| `venue` | Journal, conference, or preprint server |
-| `year` | Four-digit year as a number |
-| `links` | Optional object mapping labels such as `Paper`, `Code`, or `Project` to HTTPS URLs |
-
-Entries appear newest first and preserve the order of entries within each year.
-The list highlights the author name `Yaoyuan Guo`.
-
-The light layout adapts Dadang NH’s [as-folio](https://github.com/dadangnh/as-folio). See `AS-FOLIO-LICENSE.txt` for the template license and `assets/OFL-Roboto.txt` for the locally hosted typeface license.
+To preview locally, use Node.js 24 and run `corepack yarn install --immutable`
+followed by `corepack yarn dev`.
