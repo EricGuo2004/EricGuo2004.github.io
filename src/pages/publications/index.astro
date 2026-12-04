@@ -14,7 +14,7 @@ import bibRaw from "../../data/papers.bib?raw";
 const entries = parseBibtex(bibRaw).sort((a, b) => {
   const yearA = parseInt(a.fields.year ?? "0", 10);
   const yearB = parseInt(b.fields.year ?? "0", 10);
-  return yearB - yearA;
+  return yearB - yearA || (a.key === 'constrained-preference-learning' ? -1 : b.key === 'constrained-preference-learning' ? 1 : 0);
 });
 
 const coauthors = (yaml.load(coauthorsRaw) ?? {}) as CoauthorMap;

@@ -820,8 +820,6 @@
   }
   .publications ol.bibliography li {
     margin-bottom: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--global-divider-color);
   }
   .publications ol.bibliography li .abbr {
     margin-bottom: 0.5rem;

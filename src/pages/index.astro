@@ -243,7 +243,7 @@ const renderedAnnouncements = await Promise.all(
                       )}
                       {(venue || year) && (
                         <>
-                          {authors && " · "}
+                          {authors && <br />}
                           <em style="color: var(--global-text-color-light);">
                             {venue}
                             {venue && year ? ", " : ""}
