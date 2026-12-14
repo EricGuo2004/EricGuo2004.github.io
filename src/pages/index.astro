@@ -279,11 +279,23 @@ const renderedAnnouncements = await Promise.all(
           </section>
         )
       }
+      <div class="visitor-map" aria-label="Visitor map">
+        <script
+          is:inline
+          type="text/javascript"
+          id="mapmyvisitors"
+          src="https://mapmyvisitors.com/map.js?d=M2aT_nIh8hQ_w3u0LCX6RrKp3uKmcLNdfZq5GtuvXkA&cl=ffffff&w=a"
+        ></script>
+      </div>
     </article>
   </div>
 </Base>
 
 <style>
+  .visitor-map {
+    width: min(100%, 420px);
+    margin: 3rem auto 1rem;
+  }
   article :global(.profile) {
     width: clamp(5.5rem, 26vw, 9rem);
     margin-left: 1.25rem;
